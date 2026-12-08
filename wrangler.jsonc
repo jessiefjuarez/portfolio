@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-06-05",
+  "assets": { "directory": "." },
+  // Serves jessiejuarez.com. Mission Control's more specific route
+  // (jessiejuarez.com/missioncontrol*, in the brain's scripts/apps-site) still wins.
+  "routes": [
+    { "pattern": "jessiejuarez.com/*", "zone_name": "jessiejuarez.com" },
+    { "pattern": "www.jessiejuarez.com/*", "zone_name": "jessiejuarez.com" }
+  ]
+}
