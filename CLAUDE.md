@@ -1,5 +1,7 @@
 # CLAUDE.md — Jessie Juarez Portfolio Site
 
+> **2026-12-07: live site = `index.html` (Webflow export + `jj-*` custom CSS), served by the Cloudflare Worker `portfolio` (`wrangler deploy`; routes in `wrangler.jsonc`). Never use Netlify or move DNS: Mission Control lives at jessiejuarez.com/missioncontrol. The design-system notes below describe an older unbuilt redesign.**
+
 This file briefs Claude Code on the project. Read it before doing any work.
 
 ## What this is
