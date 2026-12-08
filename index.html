@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"/>
 <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/>
-<title>Jessie Juarez — Director of Photography &amp; Editor, Los Angeles</title>
-<meta content="Bilingual (EN/ES) DP and editor based in Los Angeles. Commercial, broadcast, and live for Kodak, Tito's, EVC, and Super Bowl LX Spanish radio broadcast." name="description"/>
-<meta content="Jessie Juarez — DP &amp; Editor, LA" property="og:title"/>
+<title>Jessie Juarez — Video Producer, Editor &amp; Cinematographer, Los Angeles</title>
+<meta content="Bilingual (EN/ES) video producer, editor and cinematographer in Los Angeles. Campaigns aired in 21+ TV markets; directed and produced the Super Bowl LX national Spanish radio broadcast." name="description"/>
+<meta content="Jessie Juarez — Producer, Editor &amp; Cinematographer, LA" property="og:title"/>
 <meta content="Bilingual cinematographer and editor. Six-figure broadcast campaigns across 21+ markets." property="og:description"/>
 <meta content="https://cdn.prod.website-files.com/6902379f243666cbf1c31b74/692a0ee9b88d9c4317610e04_Ophen%20Graph_1x.webp" property="og:image"/>
-<meta content="Jessie Juarez — DP &amp; Editor, LA" property="twitter:title"/>
+<meta content="Jessie Juarez — Producer, Editor &amp; Cinematographer, LA" property="twitter:title"/>
 <meta content="Bilingual cinematographer and editor. Six-figure broadcast campaigns across 21+ markets." property="twitter:description"/>
 <meta content="https://cdn.prod.website-files.com/6902379f243666cbf1c31b74/692a0ee9b88d9c4317610e04_Ophen%20Graph_1x.webp" property="twitter:image"/>
 <meta property="og:type" content="website"/>
@@ -42,79 +42,6 @@ body {
 .sidebar::-webkit-scrollbar { display: none; }
 .sidebar { -ms-overflow-style: none; scrollbar-width: none; }
 .spacer * { padding: 0 }
-
-/* ── Custom Cursor ─────────────────────────────────────── */
-#jj-cursor-dot, #jj-cursor-ring { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  #jj-cursor-dot  { display: block; }
-  #jj-cursor-ring { display: flex; }
-  * { cursor: none !important; }
-
-  #jj-cursor-dot {
-    position: fixed;
-    top: 0; left: 0;
-    width: 5px; height: 5px;
-    background: rgba(245, 240, 230, 0.9);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 10000;
-    transform: translate(-50%, -50%);
-    transition: width 0.25s cubic-bezier(0.23,1,0.32,1),
-                height 0.25s cubic-bezier(0.23,1,0.32,1),
-                opacity 0.25s;
-    will-change: left, top;
-  }
-
-  #jj-cursor-dot.is-hidden {
-    width: 0; height: 0;
-    opacity: 0;
-  }
-
-  #jj-cursor-ring {
-    position: fixed;
-    top: 0; left: 0;
-    width: 36px; height: 36px;
-    border: 1px solid rgba(245, 240, 230, 0.45);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: width  0.45s cubic-bezier(0.23,1,0.32,1),
-                height 0.45s cubic-bezier(0.23,1,0.32,1),
-                border-color 0.3s,
-                background   0.3s;
-    will-change: left, top;
-  }
-
-  #jj-cursor-ring.is-watch {
-    width: 80px; height: 80px;
-    border-color: rgba(245, 240, 230, 0.75);
-    background: rgba(245, 240, 230, 0.06);
-  }
-
-  #jj-cursor-ring.is-link {
-    width: 52px; height: 52px;
-    border-color: rgba(245, 240, 230, 0.6);
-  }
-
-  #jj-cursor-label {
-    font-family: 'Inter', sans-serif;
-    font-size: 8.5px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(245, 240, 230, 0.9);
-    opacity: 0;
-    transition: opacity 0.2s;
-    user-select: none;
-    white-space: nowrap;
-  }
-
-  #jj-cursor-ring.is-watch #jj-cursor-label { opacity: 1; }
-}
 
 /* ── Video Lightbox ────────────────────────────────────── */
 #jj-lightbox {
@@ -271,6 +198,210 @@ body {
   transform: scale(1.14);
 }
 
+/* Clickable cards show the hand pointer */
+.collection_card { cursor: pointer; }
+#jj-lb-close { cursor: pointer; }
+
+/* ── Vertical videos open in a tall lightbox ───────────── */
+#jj-lb-modal.is-vertical {
+  width: auto;
+  height: min(84vh, 900px);
+  aspect-ratio: 9 / 16;
+  max-width: 92vw;
+}
+
+/* ── More Work grid ────────────────────────────────────── */
+.jj-more { padding: 0 24px; }
+.jj-more_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.jj-more_head .heading { margin: 0; }
+.jj-more_count {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  white-space: nowrap;
+}
+.jj-more_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 24px;
+}
+.jj-work {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.jj-work_frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+.jj-work_frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.23,1,0.32,1), opacity 0.4s;
+}
+.jj-work:hover .jj-work_frame img { transform: scale(1.04); }
+.jj-more_grid:hover .jj-work .jj-work_frame img { opacity: 0.55; }
+.jj-more_grid:hover .jj-work:hover .jj-work_frame img { opacity: 1; }
+.jj-work_tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: rgba(0,0,0,0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.jj-work_title {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.jj-work_role {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+.jj-work_meta {
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+}
+@media screen and (max-width: 991px) {
+  .jj-more_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 767px) {
+  .jj-more_grid { grid-template-columns: 1fr; gap: 36px; }
+  .jj-more_head { flex-direction: column; gap: 8px; margin-bottom: 28px; }
+}
+
+/* ── Roles: produce / shoot / edit ─────────────────────── */
+.jj-roles { padding: 120px 24px 96px; }
+.jj-roles_eyebrow,
+.jj-role_label,
+.jj-stat_label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.jj-roles_title {
+  margin: 20px 0 0;
+  font-size: clamp(40px, 7vw, 104px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.jj-roles_sub {
+  margin-top: 24px;
+  max-width: 40rem;
+  font-size: 20px;
+  line-height: 1.45;
+  color: rgba(255,255,255,0.75);
+}
+.jj-roles_grid {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.jj-role {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.jj-role_name {
+  margin-top: 12px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.jj-role_copy {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ── Impact numbers ────────────────────────────────────── */
+.jj-impact {
+  margin-top: 96px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.jj-stat {
+  padding: 28px 24px 24px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.jj-stat_num {
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.jj-stat_label { margin-top: 8px; color: #fff; }
+.jj-stat_copy {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.6);
+}
+@media screen and (max-width: 991px) {
+  .jj-roles_grid { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
+  .jj-impact { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 64px; }
+}
+@media screen and (max-width: 479px) {
+  .jj-roles { padding: 80px 24px 64px; }
+  .jj-roles_sub { font-size: 18px; }
+  .jj-impact { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* ── Contact: availability, email, résumé ──────────────── */
+.jj-contact { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+.jj-contact_avail {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.jj-contact_row { display: flex; flex-wrap: wrap; gap: 12px; }
+.jj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.jj-btn svg { width: 14px; height: 14px; }
+.jj-btn:hover { background: #fff; color: #000; border-color: #fff; }
+.jj-btn.is-solid { background: #fff; color: #000; border-color: #fff; }
+.jj-btn.is-solid:hover { background: transparent; color: #fff; }
+@media screen and (max-width: 479px) {
+  .jj-btn { width: 100%; justify-content: center; }
+}
+
 /* ── Mobile optimizations ─────────────────────────────── */
 @media screen and (max-width: 767px) {
 
@@ -312,8 +443,6 @@ body {
 <link href="https://cdn.prod.website-files.com/69d85207c980b911109c8bdf/69eae86137865b8ad35c2828_web%20icon.jpg" rel="apple-touch-icon"/>
 </head>
 <body>
-<div id="jj-cursor-dot"></div>
-<div id="jj-cursor-ring"><span id="jj-cursor-label">WATCH</span></div>
 
 <!-- VIDEO LIGHTBOX -->
 <div id="jj-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video player">
@@ -348,12 +477,12 @@ body {
 
   <!-- HERO VIDEO -->
   <section>
-    <div data-poster-url="https://cdn.prod.website-files.com/69d85207c980b911109c8bdf%2F69d853817fff32a303fac211_2025_website_v1%20%281080p%29_poster.0000000.jpg"
-         data-video-urls="https://cdn.prod.website-files.com/69d85207c980b911109c8bdf%2F69d853817fff32a303fac211_2025_website_v1%20%281080p%29_mp4.mp4,https://cdn.prod.website-files.com/69d85207c980b911109c8bdf%2F69d853817fff32a303fac211_2025_website_v1%20%281080p%29_webm.webm"
+    <div data-poster-url="assets/hero-reel-poster.jpg"
+         data-video-urls="assets/hero-reel.mp4"
          data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video-3 w-background-video w-background-video-atom">
-      <video autoplay muted playsinline data-wf-ignore="true" data-object-fit="cover" style="background-image:url('https://cdn.prod.website-files.com/69d85207c980b911109c8bdf%2F69d853817fff32a303fac211_2025_website_v1%20%281080p%29_poster.0000000.jpg')" id="jj-hero-video">
-        <source src="https://cdn.prod.website-files.com/69d85207c980b911109c8bdf%2F69d853817fff32a303fac211_2025_website_v1%20%281080p%29_mp4.mp4" data-wf-ignore="true"/>
-        <source src="https://cdn.prod.website-files.com/69d85207c980b911109c8bdf%2F69d853817fff32a303fac211_2025_website_v1%20%281080p%29_webm.webm" data-wf-ignore="true"/>
+      <video autoplay muted playsinline preload="auto" poster="assets/hero-reel-poster.jpg" data-wf-ignore="true" data-object-fit="cover" style="background-image:url('assets/hero-reel-poster.jpg')" id="jj-hero-video">
+        <source src="assets/hero-reel-mobile.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)" data-wf-ignore="true"/>
+        <source src="assets/hero-reel.mp4" type="video/mp4" data-wf-ignore="true"/>
       </video>
       <div class="hero_links">
         <a arrow-links="item" href="https://www.youtube.com/channel/UCDjSsLvRyiJxwCcUv-1fZOA" target="_blank" class="hero_link w-inline-block">
@@ -393,6 +522,54 @@ body {
 
     <section id="exhibitions" class="section_exhibitions">
       <div class="padding-global"></div>
+    </section>
+
+    <!-- ROLES + IMPACT -->
+    <section id="what-i-do" class="jj-roles" aria-labelledby="roles-title">
+      <div class="jj-roles_eyebrow">Jessie Juarez · Los Angeles · English / Español</div>
+      <h1 id="roles-title" class="jj-roles_title">Producer.<br/>Editor.<br/>Cinematographer.</h1>
+      <p class="jj-roles_sub">One person from concept to delivery. I plan the shoot, light and shoot it, then cut it for broadcast, CTV and social, in English and Spanish.</p>
+
+      <div class="jj-roles_grid">
+        <div class="jj-role">
+          <div class="jj-role_label">01</div>
+          <div class="jj-role_name">Produce</div>
+          <p class="jj-role_copy">Concept through delivery. I hire and run crews and keep several productions on schedule at once. Directed and produced the National Radio Spanish Broadcast for Super Bowl LX.</p>
+        </div>
+        <div class="jj-role">
+          <div class="jj-role_label">02</div>
+          <div class="jj-role_name">Shoot</div>
+          <p class="jj-role_copy">Director of photography on Sony FX3, FX6, FX9, RED and ARRI. Multi-camera, lit interviews with political and civic leaders, commercials and live events.</p>
+        </div>
+        <div class="jj-role">
+          <div class="jj-role_label">03</div>
+          <div class="jj-role_name">Edit</div>
+          <p class="jj-role_copy">Premiere Pro, After Effects, DaVinci Resolve and Cinema 4D. 2D and 3D motion graphics, and cutdowns in 16:9, 9:16 and 1:1 delivered to broadcast standards.</p>
+        </div>
+      </div>
+
+      <div class="jj-impact" aria-label="Campaign impact">
+        <div class="jj-stat">
+          <div class="jj-stat_num">21+</div>
+          <div class="jj-stat_label">TV markets</div>
+          <p class="jj-stat_copy">5 multi-platform campaigns I produced and coordinated aired across 21+ markets.</p>
+        </div>
+        <div class="jj-stat">
+          <div class="jj-stat_num">$100K+</div>
+          <div class="jj-stat_label">Per client deal</div>
+          <p class="jj-stat_copy">New video products I developed helped close multiple client deals, each worth over $100K.</p>
+        </div>
+        <div class="jj-stat">
+          <div class="jj-stat_num">300+</div>
+          <div class="jj-stat_label">Videos delivered</div>
+          <p class="jj-stat_copy">Built and led an in-house team of shooters, editors and designers for ad campaigns and live events.</p>
+        </div>
+        <div class="jj-stat">
+          <div class="jj-stat_num">35%</div>
+          <div class="jj-stat_label">Subscriber growth</div>
+          <p class="jj-stat_copy">Creator and influencer campaigns grew subscribers 35% across digital platforms.</p>
+        </div>
+      </div>
     </section>
 
     <!-- WORK / COLLECTIONS -->
@@ -467,6 +644,81 @@ body {
       <div class="padding-section-large"></div>
     </section>
 
+    <!-- MORE WORK -->
+    <section id="more-work" class="jj-more" aria-labelledby="more-work-title">
+      <div class="jj-more_head">
+        <h3 id="more-work-title" class="heading">More Work</h3>
+        <div class="jj-more_count">Commercial · Events · Stories</div>
+      </div>
+      <div class="jj-more_grid">
+
+        <a class="jj-work" href="https://vimeo.com/1248122070/7789ab8ff2" data-vertical>
+          <div class="jj-work_frame"><img src="assets/more/socal-toyota-nfl.jpg" alt="SoCal Toyota NFL spot" loading="lazy"/><span class="jj-work_tag">Commercial</span></div>
+          <div class="jj-work_title">SoCal Toyota × NFL</div>
+          <div class="jj-work_role">Produced &amp; directed · Shot · Edited · Motion graphics</div>
+          <div class="jj-work_meta">Southern California Toyota Dealers · Social spot · 2024</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248122067/f1f37b980e">
+          <div class="jj-work_frame"><img src="assets/more/latino-buying-power.jpg" alt="Latino Buying Power" loading="lazy"/><span class="jj-work_tag">Story</span></div>
+          <div class="jj-work_title">Latino Buying Power</div>
+          <div class="jj-work_role">Produced &amp; directed · Shot · Edited · Motion graphics</div>
+          <div class="jj-work_meta">Entravision · Brand film · 2025</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248121637/b45cb9aa53">
+          <div class="jj-work_frame"><img src="assets/more/noventon.jpg" alt="Noventon concert recap" loading="lazy"/><span class="jj-work_tag">Event</span></div>
+          <div class="jj-work_title">Noventón</div>
+          <div class="jj-work_role">Produced &amp; directed · Shot · Edited · Motion graphics</div>
+          <div class="jj-work_meta">Live concert recap · 2024</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248121603/fc548c5cce">
+          <div class="jj-work_frame"><img src="assets/more/women-at-entravision.jpg" alt="Women At Entravision" loading="lazy"/><span class="jj-work_tag">Story</span></div>
+          <div class="jj-work_title">Women At Entravision</div>
+          <div class="jj-work_role">Produced &amp; directed · Edited · Motion graphics</div>
+          <div class="jj-work_meta">Entravision · Brand story · 2024</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248129214/52c89f6287">
+          <div class="jj-work_frame"><img src="assets/more/epic-wings.jpg" alt="Epic Wings franchise commercial" loading="lazy"/><span class="jj-work_tag">Commercial</span></div>
+          <div class="jj-work_title">Epic Wings</div>
+          <div class="jj-work_role">Edited · Motion graphics</div>
+          <div class="jj-work_meta">Franchise commercial · 2025</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248120694/8dfd6e805e">
+          <div class="jj-work_frame"><img src="assets/more/lvms-nascar.jpg" alt="Las Vegas Motor Speedway NASCAR spot" loading="lazy"/><span class="jj-work_tag">Commercial</span></div>
+          <div class="jj-work_title">NASCAR at Las Vegas</div>
+          <div class="jj-work_role">Edited · Motion graphics</div>
+          <div class="jj-work_meta">Las Vegas Motor Speedway · :30 TV spot · 2026</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248120693/11ddfc8fc3">
+          <div class="jj-work_frame"><img src="assets/more/quantum-fiber.jpg" alt="Quantum Fiber soccer CTV spot" loading="lazy"/><span class="jj-work_tag">Commercial</span></div>
+          <div class="jj-work_title">Quantum Fiber Soccer</div>
+          <div class="jj-work_role">Edited · Motion graphics</div>
+          <div class="jj-work_meta">Quantum Fiber · Spanish CTV spot · 2026</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248120876/6a47c627a6" data-vertical>
+          <div class="jj-work_frame"><img src="assets/more/super-bowl-59.jpg" alt="Super Bowl LIX recap" loading="lazy"/><span class="jj-work_tag">Event</span></div>
+          <div class="jj-work_title">Super Bowl LIX</div>
+          <div class="jj-work_role">Edited · Motion graphics</div>
+          <div class="jj-work_meta">New Orleans · Event recap · 2025</div>
+        </a>
+
+        <a class="jj-work" href="https://vimeo.com/1248120802/775523a2b3">
+          <div class="jj-work_frame"><img src="assets/more/oxford-road.jpg" alt="Oxford Road case study" loading="lazy"/><span class="jj-work_tag">Story</span></div>
+          <div class="jj-work_title">Oxford Road</div>
+          <div class="jj-work_role">Edited · Motion graphics</div>
+          <div class="jj-work_meta">Client case study · 2024</div>
+        </a>
+
+      </div>
+      <div class="padding-section-large"></div>
+    </section>
+
     <!-- CLIENTS -->
     <section class="clients">
       <h3 class="heading">Brands I&#x27;ve Created for</h3>
@@ -503,7 +755,7 @@ body {
               </div>
             </div>
             <div class="testimonial_content">
-              <div animation="line-by-line" class="text-2xl">Jessie Juarez is a bilingual Video Editor and Director of Photography with 6+ years of experience spanning commercial production, broadcast, and live events. <br/><br/>Based in Los Angeles, he has led multi-platform campaigns across 21+ television markets and directed high-profile Spanish-language broadcast content — including production for the National Radio Spanish Broadcast for Super Bowl LX. <br/><br/>His work spans the full production lifecycle, from concept and pre-production through post-production delivery, with a proven track record of helping clients secure six-figure contracts. <br/><br/>Fluent in English and Spanish, Jessie brings both creative vision and operational precision to every project.</div>
+              <div animation="line-by-line" class="text-2xl">Jessie Juarez is a bilingual Video Producer, Editor and Director of Photography with 6+ years of experience spanning commercial production, broadcast, and live events. <br/><br/>Based in Los Angeles, he has led multi-platform campaigns across 21+ television markets and directed high-profile Spanish-language broadcast content — including production for the National Radio Spanish Broadcast for Super Bowl LX. <br/><br/>His work spans the full production lifecycle, from concept and pre-production through post-production delivery, with a proven track record of helping clients secure six-figure contracts. <br/><br/>Fluent in English and Spanish, Jessie brings both creative vision and operational precision to every project.</div>
             </div>
           </div>
         </div>
@@ -520,6 +772,15 @@ body {
             <div class="footer_content is-46rem">
               <div animation="line-by-line" class="text-4xl">In a world drowning in content, create something real</div>
               <div animation="line-by-line" class="text-block-2">Let&#x27;s Connect</div>
+              <div class="jj-contact">
+                <div class="jj-contact_avail">Booking edit, production &amp; camera work · LA + remote</div>
+                <div class="jj-contact_row">
+                  <a class="jj-btn is-solid" href="mailto:jessiefjuarez@gmail.com?subject=Project%20inquiry">jessiefjuarez@gmail.com</a>
+                  <a class="jj-btn" href="assets/JessieJuarez_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.08316 4.55289H11.4471V10.9169M11.0052 4.99483L4.55283 11.4472" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="square"></path></svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
           <div class="footer_header">
@@ -567,72 +828,6 @@ body {
 <script src="https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js" type="text/javascript"></script>
 <script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script>
 
-<script>
-(function () {
-  var mql = window.matchMedia('(hover: hover) and (pointer: fine)');
-  if (!mql.matches) return;
-
-  var dot   = document.getElementById('jj-cursor-dot');
-  var ring  = document.getElementById('jj-cursor-ring');
-
-  var mx = -100, my = -100;
-  var rx = -100, ry = -100;
-
-  document.addEventListener('mousemove', function (e) {
-    mx = e.clientX;
-    my = e.clientY;
-    dot.style.left = mx + 'px';
-    dot.style.top  = my + 'px';
-  });
-
-  document.addEventListener('mouseleave', function () {
-    dot.style.opacity  = '0';
-    ring.style.opacity = '0';
-  });
-
-  document.addEventListener('mouseenter', function () {
-    dot.style.opacity  = '';
-    ring.style.opacity = '';
-  });
-
-  (function tick() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
-    requestAnimationFrame(tick);
-  })();
-
-  // Expand + label on project cards
-  document.querySelectorAll('.collection_card, .link').forEach(function (el) {
-    el.addEventListener('mouseenter', function () {
-      ring.classList.add('is-watch');
-      dot.classList.add('is-hidden');
-    });
-    el.addEventListener('mouseleave', function () {
-      ring.classList.remove('is-watch');
-      dot.classList.remove('is-hidden');
-    });
-  });
-
-  // Grow on all other links
-  document.querySelectorAll('a, button').forEach(function (el) {
-    if (el.classList.contains('link') || el.closest('.collection_card')) return;
-    el.addEventListener('mouseenter', function () { ring.classList.add('is-link'); });
-    el.addEventListener('mouseleave', function () { ring.classList.remove('is-link'); });
-  });
-
-  // Brief click pulse
-  document.addEventListener('mousedown', function () {
-    dot.style.transform  = 'translate(-50%,-50%) scale(0.5)';
-    ring.style.transform = 'translate(-50%,-50%) scale(0.88)';
-  });
-  document.addEventListener('mouseup', function () {
-    dot.style.transform  = '';
-    ring.style.transform = '';
-  });
-})();
-</script>
 
 <script>
 (function () {
@@ -641,14 +836,20 @@ body {
   var backdrop = document.getElementById('jj-lb-backdrop');
   var closeBtn = document.getElementById('jj-lb-close');
 
+  var modal = document.getElementById('jj-lb-modal');
+
+  // Returns "ID" or "ID?h=HASH" (unlisted videos need the hash)
   function vimeoId(url) {
-    var m = url.match(/vimeo\.com\/(\d+)/);
-    return m ? m[1] : null;
+    var m = url.match(/vimeo\.com\/(\d+)(?:\/([0-9a-f]{6,}))?/);
+    if (!m) return null;
+    return m[2] ? m[1] + '?h=' + m[2] : m[1];
   }
 
-  function openLightbox(id) {
+  function openLightbox(id, vertical) {
+    modal.classList.toggle('is-vertical', !!vertical);
     iframe.src = 'https://player.vimeo.com/video/' + id
-      + '?autoplay=1&color=f5f0e6&title=0&byline=0&portrait=0&dnt=1';
+      + (id.indexOf('?') > -1 ? '&' : '?')
+      + 'autoplay=1&color=f5f0e6&title=0&byline=0&portrait=0&dnt=1';
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -681,6 +882,16 @@ body {
       if (!link) return;
       var id = vimeoId(link.href);
       if (id) openLightbox(id);
+    });
+  });
+
+  // More Work cards
+  document.querySelectorAll('a.jj-work').forEach(function (el) {
+    var id = vimeoId(el.href);
+    if (!id) return;
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      openLightbox(id, el.hasAttribute('data-vertical'));
     });
   });
 
@@ -819,12 +1030,36 @@ body {
       });
     }
 
+    // ── Roles + impact numbers — staggered fade up ────────
+    ['.jj-role', '.jj-stat'].forEach(function (sel) {
+      var els = document.querySelectorAll(sel);
+      if (!els.length) return;
+      gsap.fromTo(els, { opacity: 0, y: 28 }, {
+        opacity: 1, y: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out',
+        scrollTrigger: { trigger: els[0], start: 'top 88%' }
+      });
+    });
+
+    // ── More Work cards — staggered fade up ───────────────
+    var moreCards = document.querySelectorAll('.jj-work');
+    if (moreCards.length) {
+      gsap.from(moreCards, {
+        opacity: 0,
+        y: 32,
+        duration: 0.8,
+        stagger: 0.07,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.jj-more_grid', start: 'top 85%' }
+      });
+    }
+
     // ── Footer links — staggered fade up ──────────────────
     var footerLinks = document.querySelectorAll('.footer_links .nav_links');
     if (footerLinks.length) {
-      gsap.from(footerLinks, {
-        opacity: 0,
-        y: 24,
+      // fromTo, not from: Webflow's CSS starts these at opacity 0, so .from() animated 0 → 0
+      gsap.fromTo(footerLinks, { opacity: 0, y: 24 }, {
+        opacity: 1,
+        y: 0,
         duration: 0.7,
         stagger: 0.08,
         ease: 'power3.out',
